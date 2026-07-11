@@ -1,0 +1,1112 @@
+---
+// Pondok UMKM - Landing Page
+// Dark theme untuk toko UMKM makanan kecil menengah
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pondok UMKM - Pusat oleh-oleh makanan kecil & menengah. Nikmati aneka camilan tradisional dan modern berkualitas." />
+    <title>Pondok UMKM | Pusat Oleh-Oleh Makanan Kecil & Menengah</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* ===== RESET & VARIABLES ===== */
+      *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-primary: #0a0a0f;
+        --bg-secondary: #12121a;
+        --bg-card: #1a1a28;
+        --bg-card-hover: #222236;
+        --accent: #e8a23a;
+        --accent-hover: #f0b84d;
+        --accent-glow: rgba(232, 162, 58, 0.15);
+        --accent-gradient: linear-gradient(135deg, #e8a23a, #d4892a);
+        --text-primary: #f0ede8;
+        --text-secondary: #a09a94;
+        --text-muted: #6b6560;
+        --border-color: #2a2a3a;
+        --nav-bg: rgba(10, 10, 15, 0.85);
+        --card-border: rgba(232, 162, 58, 0.08);
+        --card-border-hover: rgba(232, 162, 58, 0.25);
+        --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+        --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-xl: 32px;
+        --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --font-display: 'Georgia', 'Times New Roman', serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul { list-style: none; }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ===== ANIMATED BACKGROUND ===== */
+      .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .bg-particles span {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        opacity: 0.08;
+        animation: floatParticle 20s infinite linear;
+      }
+      .bg-particles span:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; width: 4px; height: 4px; }
+      .bg-particles span:nth-child(2) { left: 25%; top: 60%; animation-delay: -3s; width: 8px; height: 8px; opacity: 0.05; }
+      .bg-particles span:nth-child(3) { left: 40%; top: 10%; animation-delay: -7s; width: 3px; height: 3px; }
+      .bg-particles span:nth-child(4) { left: 55%; top: 80%; animation-delay: -11s; width: 6px; height: 6px; }
+      .bg-particles span:nth-child(5) { left: 70%; top: 30%; animation-delay: -5s; width: 5px; height: 5px; opacity: 0.06; }
+      .bg-particles span:nth-child(6) { left: 85%; top: 70%; animation-delay: -9s; width: 7px; height: 7px; }
+      .bg-particles span:nth-child(7) { left: 50%; top: 50%; animation-delay: -13s; width: 4px; height: 4px; }
+
+      @keyframes floatParticle {
+        0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.08; }
+        25% { transform: translateY(-30px) translateX(20px) rotate(90deg); }
+        50% { transform: translateY(-60px) translateX(-10px) rotate(180deg); opacity: 0.12; }
+        75% { transform: translateY(-30px) translateX(30px) rotate(270deg); }
+        100% { transform: translateY(0) translateX(0) rotate(360deg); opacity: 0.08; }
+      }
+
+      /* ===== AMBIENT GLOW ===== */
+      .ambient-glow {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .ambient-glow-1 {
+        width: 600px;
+        height: 600px;
+        background: rgba(232, 162, 58, 0.04);
+        top: -200px;
+        right: -200px;
+      }
+      .ambient-glow-2 {
+        width: 500px;
+        height: 500px;
+        background: rgba(180, 100, 30, 0.03);
+        bottom: -150px;
+        left: -150px;
+      }
+
+      /* ===== NAVBAR ===== */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-color);
+      }
+      nav .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .nav-logo .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-gradient);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #0a0a0f;
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .nav-links a {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        border-radius: var(--radius-sm);
+        transition: all 0.2s ease;
+        font-weight: 500;
+      }
+      .nav-links a:hover {
+        color: var(--text-primary);
+        background: rgba(255,255,255,0.04);
+      }
+      .nav-cta {
+        background: var(--accent-gradient) !important;
+        color: #0a0a0f !important;
+        font-weight: 600 !important;
+        padding: 10px 24px !important;
+        border-radius: var(--radius-sm) !important;
+        transition: all 0.25s ease !important;
+      }
+      .nav-cta:hover {
+        transform: scale(1.04);
+        box-shadow: 0 4px 20px var(--accent-glow);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--bg-secondary);
+          border-bottom: 1px solid var(--border-color);
+          flex-direction: column;
+          padding: 16px;
+          gap: 4px;
+        }
+        .nav-links.open { display: flex; }
+        .nav-toggle { display: block; }
+        .nav-links a { width: 100%; }
+        .nav-cta { text-align: center; }
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 80px;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          radial-gradient(ellipse at 20% 60%, rgba(232, 162, 58, 0.06) 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 40%, rgba(232, 162, 58, 0.04) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        width: 100%;
+      }
+      .hero-content {
+        position: relative;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(232, 162, 58, 0.1);
+        border: 1px solid rgba(232, 162, 58, 0.2);
+        padding: 8px 20px;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 24px;
+      }
+      .hero-badge span {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse-dot 2s infinite;
+      }
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.6); }
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 5vw, 4.2rem);
+        font-weight: 700;
+        line-height: 1.12;
+        margin-bottom: 20px;
+        letter-spacing: -0.02em;
+      }
+      .hero-title .highlight {
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        max-width: 480px;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 32px;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        border: none;
+      }
+      .btn-primary {
+        background: var(--accent-gradient);
+        color: #0a0a0f;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px var(--accent-glow);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+      }
+      .btn-secondary:hover {
+        border-color: var(--text-secondary);
+        background: rgba(255,255,255,0.03);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border-color);
+      }
+      .hero-stat h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .hero-stat p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      /* Hero Visual */
+      .hero-visual {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .hero-visual-inner {
+        position: relative;
+        width: 100%;
+        max-width: 460px;
+        aspect-ratio: 1;
+      }
+      .hero-circle {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid rgba(232, 162, 58, 0.1);
+      }
+      .hero-circle-1 {
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        animation: spin-slow 30s linear infinite;
+      }
+      .hero-circle-2 {
+        width: 80%;
+        height: 80%;
+        top: 10%;
+        left: 10%;
+        border-color: rgba(232, 162, 58, 0.06);
+        animation: spin-slow 25s linear infinite reverse;
+      }
+      .hero-circle-3 {
+        width: 55%;
+        height: 55%;
+        top: 22.5%;
+        left: 22.5%;
+        border-color: rgba(232, 162, 58, 0.04);
+        animation: spin-slow 20s linear infinite;
+      }
+      @keyframes spin-slow {
+        to { transform: rotate(360deg); }
+      }
+
+      .hero-food-card {
+        position: absolute;
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        animation: float 6s ease-in-out infinite;
+        box-shadow: var(--shadow-md);
+        backdrop-filter: blur(10px);
+        min-width: 160px;
+      }
+      .hero-food-card .food-emoji {
+        width: 44px;
+        height: 44px;
+        background: var(--bg-card-hover);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+      .hero-food-card .food-info h4 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .hero-food-card .food-info p {
+        font-size: 0.75rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .hero-food-card-1 {
+        top: 5%;
+        right: -10%;
+        animation-delay: 0s;
+      }
+      .hero-food-card-2 {
+        bottom: 15%;
+        left: -12%;
+        animation-delay: -2s;
+      }
+      .hero-food-card-3 {
+        bottom: 5%;
+        right: 5%;
+        animation-delay: -4s;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-12px); }
+      }
+
+      @media (max-width: 768px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+        .hero-visual { order: -1; }
+        .hero-visual-inner { max-width: 320px; }
+        .hero-stats { gap: 24px; }
+        .hero-food-card-1 { right: 0; }
+        .hero-food-card-2 { left: 0; }
+      }
+
+      /* ===== SECTION STYLES ===== */
+      section {
+        position: relative;
+        z-index: 1;
+        padding: 100px 0;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .section-desc {
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        max-width: 580px;
+        line-height: 1.7;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .section-header .section-desc {
+        margin: 0 auto;
+      }
+
+      /* ===== PRODUCTS ===== */
+      #produk {
+        background: var(--bg-secondary);
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .product-card {
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        transition: all 0.3s ease;
+        cursor: default;
+      }
+      .product-card:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--card-border-hover);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+      .product-icon {
+        width: 56px;
+        height: 56px;
+        background: var(--accent-glow);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+      .product-card h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .product-card p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+      .product-price {
+        margin-top: 16px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .product-price span {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 768px) {
+        .product-grid { grid-template-columns: 1fr; }
+      }
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .product-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ===== ABOUT ===== */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .about-visual {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .about-visual-content {
+        text-align: center;
+        padding: 40px;
+      }
+      .about-visual-content .big-emoji {
+        font-size: 4rem;
+        margin-bottom: 16px;
+      }
+      .about-visual-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+      .about-visual-content p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+      .about-features {
+        display: grid;
+        gap: 20px;
+        margin-top: 28px;
+      }
+      .about-feature {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .about-feature .feat-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--accent-glow);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .about-feature h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .about-feature p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      @media (max-width: 768px) {
+        .about-grid { grid-template-columns: 1fr; gap: 40px; }
+        .about-visual { order: -1; }
+      }
+
+      /* ===== TESTIMONIALS ===== */
+      #testimoni {
+        background: var(--bg-secondary);
+      }
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .testimonial-card {
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        transition: all 0.3s ease;
+      }
+      .testimonial-card:hover {
+        border-color: var(--card-border-hover);
+        transform: translateY(-4px);
+      }
+      .testimonial-stars {
+        color: var(--accent);
+        font-size: 0.95rem;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+      }
+      .testimonial-card blockquote {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-style: italic;
+        margin-bottom: 20px;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testimonial-author .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent-glow);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .testimonial-author h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .testimonial-author p {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      @media (max-width: 768px) {
+        .testimonial-grid { grid-template-columns: 1fr; }
+      }
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ===== CONTACT / CTA ===== */
+      .cta-section {
+        text-align: center;
+      }
+      .cta-box {
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-xl);
+        padding: 64px 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(ellipse at 50% 0%, rgba(232, 162, 58, 0.06) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .cta-box .section-title {
+        position: relative;
+      }
+      .cta-box .section-desc {
+        margin: 0 auto 32px;
+      }
+      .cta-contacts {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+        position: relative;
+      }
+      .cta-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+      }
+      .cta-contact-item .cta-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-glow);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid var(--border-color);
+        padding: 40px 0;
+      }
+      footer .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      footer p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .footer-links {
+        display: flex;
+        gap: 24px;
+      }
+      .footer-links a {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--text-primary);
+      }
+
+      /* ===== MOBILE NAV JS ===== */
+      .nav-links.open { display: flex !important; }
+    </style>
+  </head>
+  <body>
+    <!-- Background Elements -->
+    <div class="bg-particles" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+      <div class="container">
+        <a href="#" class="nav-logo">
+          <div class="logo-icon">P</div>
+          Pondok UMKM
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#produk">Produk</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#testimoni">Testimoni</a>
+          <a href="#kontak" class="nav-cta">Hubungi Kami</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span></span>
+              UMKM Makanan Terpercaya
+            </div>
+            <h1 class="hero-title">
+              Nikmati <span class="highlight">Cita Rasa</span><br />
+              Nusantara Asli
+            </h1>
+            <p class="hero-subtitle">
+              Pondok UMKM menghadirkan aneka makanan kecil & menengah terbaik 
+              dari UMKM lokal — mulai dari camilan tradisional hingga kreasi 
+              modern, dengan bahan berkualitas dan rasa yang autentik.
+            </p>
+            <div class="hero-actions">
+              <a href="#produk" class="btn btn-primary">
+                Lihat Produk
+                <span>→</span>
+              </a>
+              <a href="#tentang" class="btn btn-secondary">
+                Cerita Kami
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <h3>50+</h3>
+                <p>Produk UMKM</p>
+              </div>
+              <div class="hero-stat">
+                <h3>1.200+</h3>
+                <p>Pelanggan Puas</p>
+              </div>
+              <div class="hero-stat">
+                <h3>⭐ 4.9</h3>
+                <p>Rating Rata-rata</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-visual-inner">
+              <div class="hero-circle hero-circle-1"></div>
+              <div class="hero-circle hero-circle-2"></div>
+              <div class="hero-circle hero-circle-3"></div>
+
+              <div class="hero-food-card hero-food-card-1">
+                <div class="food-emoji">🍪</div>
+                <div class="food-info">
+                  <h4>Kue Kering</h4>
+                  <p>Mulai Rp 25K</p>
+                </div>
+              </div>
+              <div class="hero-food-card hero-food-card-2">
+                <div class="food-emoji">🥟</div>
+                <div class="food-info">
+                  <h4>Pastel Isi</h4>
+                  <p>Mulai Rp 15K</p>
+                </div>
+              </div>
+              <div class="hero-food-card hero-food-card-3">
+                <div class="food-emoji">🧇</div>
+                <div class="food-info">
+                  <h4>Waffle Crispy</h4>
+                  <p>Mulai Rp 20K</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUK ===== -->
+    <section id="produk">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">✦ Katalog Produk</span>
+          <h2 class="section-title">Pilihan Camilan Favorit</h2>
+          <p class="section-desc">
+            Berbagai pilihan makanan kecil & menengah yang dibuat dengan 
+            bahan-bahan pilihan dan resep turun-temurun.
+          </p>
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-icon">🍪</div>
+            <h3>Kue Kering Nastar</h3>
+            <p>Kue kering lembut dengan isian selai nanas asli. Camilan klasik yang selalu dirindukan.</p>
+            <div class="product-price">Rp 35.000 <span>/ toples</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🥟</div>
+            <h3>Pastel Renyah Isi</h3>
+            <p>Pastel goreng renyah dengan isian sayur, bihun, dan telur. Cocok untuk teman minum teh.</p>
+            <div class="product-price">Rp 15.000 <span>/ pcs</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🧇</div>
+            <h3>Waffle Crispy</h3>
+            <p>Waffle crispy dengan topping cokelat, keju, atau stroberi. Crunchy di luar, lembut di dalam.</p>
+            <div class="product-price">Rp 20.000 <span>/ pcs</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🍫</div>
+            <h3>Brownies Lumer</h3>
+            <p>Brownies panggang dengan dark chocolate premium. Lumer di mulut, bikin ketagihan!</p>
+            <div class="product-price">Rp 45.000 <span>/ box</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🥜</div>
+            <h3>Kacang Bawang Pedas</h3>
+            <p>Kacang tanah pilihan dengan bawang goreng renyah dan sentuhan cabai untuk sensasi pedas.</p>
+            <div class="product-price">Rp 12.000 <span>/ bungkus</span></div>
+          </div>
+          <div class="product-card">
+            <div class="product-icon">🍩</div>
+            <h3>Donat Kentang</h3>
+            <p>Donat empuk berbahan kentang asli, taburan gula halus atau glaze cokelat. Lembut banget!</p>
+            <div class="product-price">Rp 10.000 <span>/ pcs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TENTANG ===== -->
+    <section id="tentang">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual">
+            <div class="about-visual-content">
+              <div class="big-emoji">🍳</div>
+              <h3>Dapur Rumah,<br />Rasa Istimewa</h3>
+              <p>Setiap produk dibuat dengan cinta oleh UMKM binaan kami dari berbagai daerah.</p>
+            </div>
+          </div>
+          <div>
+            <span class="section-label">✦ Tentang Kami</span>
+            <h2 class="section-title">Mengangkat UMKM Lokal ke Panggung Nasional</h2>
+            <p class="section-desc" style="margin-bottom: 8px;">
+              Pondok UMKM lahir dari keprihatinan melihat banyak pelaku UMKM makanan 
+              kecil yang kesulitan memasarkan produknya. Kami hadir sebagai jembatan 
+              antara produsen lokal dengan pecinta kuliner Nusantara.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">
+                <div class="feat-icon">🌿</div>
+                <div>
+                  <h4>Bahan Alami & Segar</h4>
+                  <p>Kami hanya menggunakan bahan-bahan alami tanpa pengawet berbahaya.</p>
+                </div>
+              </div>
+              <div class="about-feature">
+                <div class="feat-icon">🤝</div>
+                <div>
+                  <h4>Mitra UMKM Binaan</h4>
+                  <p>Bekerja sama dengan 25+ UMKM lokal dari berbagai kota di Indonesia.</p>
+                </div>
+              </div>
+              <div class="about-feature">
+                <div class="feat-icon">📦</div>
+                <div>
+                  <h4>Pengiriman Cepat & Aman</h4>
+                  <p>Dikemas dengan standar tinggi untuk menjaga kualitas sampai ke tangan Anda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONI ===== -->
+    <section id="testimoni">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">✦ Testimoni</span>
+          <h2 class="section-title">Apa Kata Pelanggan</h2>
+          <p class="section-desc">
+            Pengalaman nyata dari pelanggan yang sudah menikmati produk Pondok UMKM.
+          </p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              "Nastarnya enak banget! Lumer di mulut, isian nanasnya asli 
+              bukan perasa. Langsung repeat order untuk hampers lebaran."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar">SN</div>
+              <div>
+                <h4>Sari Nurhaliza</h4>
+                <p>Ibu Rumah Tangga, Jakarta</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              "Pastelnya juara! Renyah walau udah dingin. Anak-anak saya suka 
+              banget. Pengiriman juga cepet dan packingnya rapi."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar">DR</div>
+              <div>
+                <h4>Dian Rahmawati</h4>
+                <p>Karyawan Swasta, Bandung</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              "Brownies lumer-nya nampol! Cocok banget buat teman ngeteh 
+              sore. Harga terjangkau dengan kualitas premium. Recommended!"
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="avatar">AF</div>
+              <div>
+                <h4>Andi Firmansyah</h4>
+                <p>Mahasiswa, Yogyakarta</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KONTAK / CTA ===== -->
+    <section id="kontak">
+      <div class="container">
+        <div class="cta-box">
+          <span class="section-label">✦ Hubungi Kami</span>
+          <h2 class="section-title">Siap Mencicipi<br />Keistimewaannya?</h2>
+          <p class="section-desc">
+            Pesan sekarang dan nikmati camilan berkualitas dari UMKM lokal. 
+            Kami siap melayani Anda dengan senyuman.
+          </p>
+          <div class="cta-contacts">
+            <div class="cta-contact-item">
+              <div class="cta-icon">📱</div>
+              +62 812-3456-7890
+            </div>
+            <div class="cta-contact-item">
+              <div class="cta-icon">📧</div>
+              hello@pondokumkm.id
+            </div>
+            <div class="cta-contact-item">
+              <div class="cta-icon">📍</div>
+              Jakarta, Indonesia
+            </div>
+          </div>
+          <div class="hero-actions" style="justify-content: center;">
+            <a href="#" class="btn btn-primary">
+              <span>📲</span> Pesan via WhatsApp
+            </a>
+            <a href="#" class="btn btn-secondary">
+              📋 Lihat Menu Lengkap
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Pondok UMKM. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile nav toggle -->
+    <script>
+      document.getElementById('navToggle')?.addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('open');
+      });
+    </script>
+  </body>
+</html>
